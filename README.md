@@ -1,12 +1,13 @@
 # King Mobile + Laptop Experts — website
 
-Marketing site for **King Mobile + Laptop Experts**, a buy-and-sell shop for
-phones, tablets and laptops at 308 Rideau St, Unit A, Ottawa, ON K1N 5Y4 ·
+Marketing site for **King Mobile + Laptop Experts**, a phone, laptop and
+computer **repair** shop at 308 Rideau St, Unit A, Ottawa, ON K1N 5Y4 ·
 (613) 206-6060.
 
-The shop buys devices from the public for cash, sells tested pre-owned stock
-with a warranty, and takes trade-ins. **It does not sell repairs**, and the
-site carries no repair content.
+Repair is the lead offer: the home page targets phone repair and `/laptops`
+targets laptop, MacBook and computer repair, matching the two Google Ads ad
+groups. The shop also buys devices for cash, sells tested pre-owned stock and
+takes trade-ins (`/sell`, `/buy`).
 
 Static HTML, CSS and vanilla JavaScript. No build step, no framework, no npm
 install — the files you edit are the files that ship.
@@ -27,6 +28,7 @@ Work through this list first.
 | 5 | **Google review links** | `index.html` and `laptops.html`, the two links in each `#reviews` section | Currently a Maps *search*; swap for your Business Profile's direct review URL. |
 | 6 | **Map coordinates** | `geo` block in `index.html` JSON-LD, `geo.position` in `contact.html` | Approximate (45.4287, −75.6857). Verify against your real pin. |
 | 7 | **Shop promises** | "90-day warranty", "40-point check", "wiped in front of you" | These appear across the site, `/laptops` included, as commitments. Keep only what you actually offer. |
+| 8 | **Repair promises** | Home and `/laptops`: "free diagnosis", "price agreed before we start", "many phone repairs done the same day", "90-day repair warranty", "quality parts" | Google Ads policy and the Competition Act both require landing-page claims to be true. Edit the `#why` section, hero trust list and FAQ on each page if any don't match how you work. |
 
 ### Quick find-and-replace
 
@@ -126,10 +128,10 @@ python3 -m http.server 8000   # note: use /services.html paths with this one
 ## Structure
 
 ```
-├── index.html          Home — buy, sell & trade
+├── index.html          Home — phone, tablet, laptop & computer repair (Phones ad group)
 ├── sell.html           Sell to us: what we buy, payouts, trade-in (/sell)
 ├── buy.html            Buy from us: stock, 40-point check, warranty (/buy)
-├── laptops.html        Laptops: sell, buy & trade, laid out like home (/laptops)
+├── laptops.html        Laptop, MacBook & computer repair; then sell/buy (/laptops, laptop ad group)
 ├── contact.html        Contact, hours, directions (/contact)
 ├── privacy.html        Privacy & cookies notice     (/privacy)
 ├── 404.html            Not-found page (Vercel serves this automatically)
@@ -194,6 +196,23 @@ history for `assets/css/styles.css`), and extend the CSP in `vercel.json` —
 `form-action` is currently `'none'` and `connect-src` is `'self'`, so a form
 posting to a third party will be blocked until you allow its domain.
 
+## Google Ads landing pages
+
+| Ad group | Final URL | Built for search terms like |
+|---|---|---|
+| Phones | `/` | phone repair near me, cell phone repair, phone repair ottawa, iphone screen repair |
+| laptop | `/laptops` | laptop repair near me, computer repair near me, macbook repair, laptop screen repair |
+
+Both pages follow the same pattern, so the ad's promise is the first thing a
+visitor reads: an H1 that repeats the search ("… Repair on Rideau St,
+Ottawa"), the live open/closed badge above it for "near me" searches, a
+full-width **Call for a free quote** button, and six "What needs fixing?"
+tiles that each dial the shop. On phones the header has its own Call button
+and the sticky call bar is visible from the first paint.
+
+Deep links you can use as sitelinks: `/#phone-repair`, `/#repairs`,
+`/laptops#macbook`, `/laptops#computer`, `/contact`.
+
 ## Google Ads tracking
 
 The Google tag for **AW-17829939467** is installed in the `<head>` of every
@@ -218,8 +237,12 @@ Google Ads receives nothing.
 
 | Action | When it fires |
 |---|---|
-| `call` | Any `tel:` link is tapped — header, hero card, sticky bar, CTAs. Tagged with whether it came from the sticky bar or the page body. This is the valuation enquiry, so it's the conversion that matters. |
+| `call` | Any `tel:` link is tapped, including the repair tiles — header, hero card, sticky bar, CTAs. Tagged with whether it came from the sticky bar or the page body. This is the valuation enquiry, so it's the conversion that matters. |
 | `directions` | Any Google Maps directions link is clicked. |
+
+Each conversion type is reported **once per browser session**: a visitor who
+taps the number three times is one lead. Also set **Count → One** on the
+conversion actions in Google Ads.
 
 ### Enhanced conversions — on, but with nothing to feed it
 
