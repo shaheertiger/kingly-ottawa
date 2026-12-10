@@ -97,7 +97,8 @@ at the records Vercel shows you. Afterwards, run the find-and-replace in
   Vercel's edge. Vercel purges the edge on each deploy, so updates go live
   immediately. If you change a file and want to bust *browser* caches right
   away, bump a version query in the `<link>`/`<script>` tags
-  (`styles.css?v=2`).
+  (`styles.css?v=4`). **Do this every time you change CSS or JS** — a page
+  served with a stale stylesheet renders new markup unstyled.
 - **Security headers** — `nosniff`, `Referrer-Policy`, `X-Frame-Options`,
   `Permissions-Policy`, HSTS and a Content-Security-Policy.
 
