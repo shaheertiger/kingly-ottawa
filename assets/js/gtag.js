@@ -128,6 +128,18 @@
      CONVERSION EVENTS
      ------------------------------------------------------------------ */
   var warned = {};
+  var sentThisPage = {};
+
+  function alreadySent(key) {
+    var id = "king_conv_" + key;
+    if (sentThisPage[id]) return true;
+    sentThisPage[id] = true;
+    try {
+      if (window.sessionStorage.getItem(id)) return true;
+      window.sessionStorage.setItem(id, "1");
+    } catch (err) { /* storage blocked: fall back to once per page */ }
+    return false;
+  }
 
   function conversion(key, params) {
     var label = CONVERSIONS[key];
@@ -144,6 +156,13 @@
       }
       return;
     }
+
+    // Count each conversion type once per visit. A caller who taps the
+    // number, hangs up and taps again is one lead, not two; counting both
+    // inflates conversions (search terms were showing 100%+ conversion
+    // rates) and teaches Smart Bidding to overpay. Set the conversion
+    // action's "Count" to "One" in Google Ads as well.
+    if (alreadySent(key)) return;
 
     var payload = { send_to: label, transport_type: "beacon" };
     for (var k in params) {

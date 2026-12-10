@@ -199,21 +199,15 @@
   }
 
   /* ------------------------------------------------------------------
-     5. Sticky mobile call bar — appears once the hero CTAs scroll away
+     5. Sticky mobile call bar — on screen from the first paint.
+     Most visitors arrive from a "repair near me" ad on a phone and are
+     ready to call now, so the bar no longer waits for a scroll. It slides
+     in a beat after load so the eye catches it.
      ------------------------------------------------------------------ */
   function initCallBar() {
     var bar = $(".callbar");
     if (!bar) return;
-    var ticking = false;
-
-    function update() {
-      bar.classList.toggle("is-visible", window.scrollY > 420);
-      ticking = false;
-    }
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
+    window.requestAnimationFrame(function () { bar.classList.add("is-visible"); });
   }
 
   /* ------------------------------------------------------------------
