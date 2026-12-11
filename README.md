@@ -211,7 +211,7 @@ full-width **Call for a free quote** button, and six "What needs fixing?"
 tiles that each dial the shop. On phones the header has its own Call button
 and the sticky call bar is visible from the first paint.
 
-Deep links you can use as sitelinks: `/#phone-repair`, `/#repairs`,
+Deep links you can use as sitelinks: `/#phone-checks`, `/#services`,
 `/laptops#macbook`, `/laptops#computer`, `/contact`.
 
 ## Google Ads tracking
